@@ -1,5 +1,5 @@
 name: coffee_club
-description: "A new Flutter project."
+description: "Приложение кофейни: меню, заказы и бонусная программа."
 publish_to: 'none'
 
 version: 1.0.0+1

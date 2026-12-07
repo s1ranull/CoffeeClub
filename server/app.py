@@ -15,6 +15,7 @@ from coffee import COFFEE_COLLECTIONS, Collection, InvalidData, field, seed_menu
 
 
 ROOT = Path(__file__).resolve().parent
+# В Azure база вынесена в /home: каталог приложения заменяется при публикации.
 DATABASE = Path(os.environ.get("DB_PATH", ROOT / "app.db"))
 MAX_FILE = 5 * 1024 * 1024
 
@@ -264,6 +265,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    DATABASE.parent.mkdir(parents=True, exist_ok=True)
     with closing(connect()) as db:
         db.executescript((ROOT / "schema.sql").read_text(encoding="utf-8"))
     port = int(os.environ.get("PORT", "8080"))

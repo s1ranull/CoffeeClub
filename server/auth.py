@@ -8,7 +8,10 @@ import secrets
 import time
 
 
-SECRET = os.environ.get("JWT_SECRET", "coffee-club-lab-secret").encode()
+secret_value = os.environ.get("JWT_SECRET", "")
+if len(secret_value.encode()) < 32:
+    raise RuntimeError("Set JWT_SECRET to a random secret of at least 32 bytes")
+SECRET = secret_value.encode()
 
 
 def encode(data):

@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'result.dart';
 
+// 10.0.2.2 ведёт на компьютер из Android-эмулятора; облачный URL задаётся при сборке.
 const apiBase = String.fromEnvironment(
   'API_BASE_URL',
   defaultValue: 'http://10.0.2.2:8080',
@@ -132,6 +133,7 @@ class Api extends ChangeNotifier {
           .then(http.Response.fromStream)
           .timeout(const Duration(seconds: 8));
       if (authenticated && response.statusCode == 401) {
+        // Запоздавший ответ старого запроса не должен сбросить новый вход.
         if (tokens.token == token) await logout();
         return Err('Сессия истекла. Войдите снова');
       }

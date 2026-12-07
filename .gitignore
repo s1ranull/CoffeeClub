@@ -37,3 +37,7 @@ app.*.map.json
 .widget_preview/
 
 /server/app.db*
+__pycache__/
+.env
+.env.*
+/coffee-api.zip

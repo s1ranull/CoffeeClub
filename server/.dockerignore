@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!app.py
+!auth.py
+!coffee.py
+!schema.sql
